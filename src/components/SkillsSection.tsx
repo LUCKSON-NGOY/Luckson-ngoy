@@ -1,9 +1,12 @@
 import { Check, Maximize2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { PORTFOLIO_DATA, type SkillProof } from '../data/portfolioData';
+import type { LocalizedContent, SkillProof } from '../data/translations';
 
-export function SkillsSection() {
-  const { skills } = PORTFOLIO_DATA;
+interface SkillsSectionProps {
+  skills: LocalizedContent['skills'];
+}
+
+export function SkillsSection({ skills }: SkillsSectionProps) {
   const [lightboxProof, setLightboxProof] = useState<SkillProof | null>(null);
 
   useEffect(() => {
@@ -60,16 +63,15 @@ export function SkillsSection() {
             03
           </p>
           <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-balance text-zinc-950 sm:text-3xl dark:text-white">
-            Compétences
+            {skills.title}
           </h2>
           <p className="mt-2 text-base text-zinc-600 dark:text-zinc-400">
-            Savoir-faire détaillé en ressources humaines, digital, outils d&apos;IA, YouTube et bureautique.
+            {skills.subtitle}
           </p>
         </div>
 
-        {/* Grille symétrique 12 | 7+5 | 12 | 7+5 offrant une lecture confortable à chaque description */}
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
-          {skills.map((group) => (
+          {skills.groups.map((group) => (
             <article
               key={group.id}
               tabIndex={0}
@@ -122,14 +124,14 @@ export function SkillsSection() {
                       className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-200 bg-zinc-50 px-3 text-xs font-medium text-zinc-700 transition-colors hover:border-blue-600 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-blue-400 dark:hover:text-blue-400"
                     >
                       <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Agrandir</span>
+                      <span>{skills.expandButton}</span>
                     </button>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => setLightboxProof(group.proof ?? null)}
-                    aria-label={`Agrandir : ${group.proof.label}`}
+                    aria-label={`${skills.expandAriaPrefix}: ${group.proof.label}`}
                     className="mt-3 block w-full max-w-2xl overflow-hidden rounded-xl border border-zinc-200 bg-white p-3 text-left transition-all hover:border-blue-600/50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:p-4 dark:border-zinc-700"
                   >
                     <img
@@ -145,7 +147,6 @@ export function SkillsSection() {
         </div>
       </div>
 
-      {/* Visionneuse plein écran au clic */}
       {lightboxProof && (
         <div
           role="dialog"
@@ -165,7 +166,7 @@ export function SkillsSection() {
               <button
                 type="button"
                 onClick={() => setLightboxProof(null)}
-                aria-label="Fermer l'image"
+                aria-label={skills.closeLightboxAria}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
                 <X className="h-5 w-5" aria-hidden="true" />

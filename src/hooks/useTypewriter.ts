@@ -36,8 +36,9 @@ export function useTypewriter(
 
     const currentWord = words[wordIndex % words.length];
 
-    if (!isDeleting && charIndex === currentWord.length) {
+    if (!isDeleting && charIndex >= currentWord.length) {
       const pauseTimer = window.setTimeout(() => {
+        setCharIndex(currentWord.length);
         setIsDeleting(true);
       }, pauseDuration);
       return () => window.clearTimeout(pauseTimer);
@@ -75,5 +76,6 @@ export function useTypewriter(
   }
 
   const currentWord = words[wordIndex % words.length];
-  return currentWord.slice(0, charIndex);
+  const safeCharIndex = Math.min(charIndex, currentWord.length);
+  return currentWord.slice(0, safeCharIndex);
 }

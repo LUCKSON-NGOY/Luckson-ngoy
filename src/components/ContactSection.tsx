@@ -1,18 +1,14 @@
 import { AlertCircle, ArrowUpRight, Check, Copy, Mail, MapPin, MessageCircle, Send } from 'lucide-react';
 import { FormEvent, useState } from 'react';
-import { PORTFOLIO_DATA } from '../data/portfolioData';
+import type { LocalizedContent } from '../data/translations';
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'mailto-opened' | 'error';
 
-const QUICK_SUBJECTS = [
-  'Site WordPress / SaaS',
-  'Appui RH / Emploi',
-  'Création de contenu',
-];
+interface ContactSectionProps {
+  contact: LocalizedContent['contact'];
+}
 
-export function ContactSection() {
-  const { contact } = PORTFOLIO_DATA;
-
+export function ContactSection({ contact }: ContactSectionProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
@@ -41,14 +37,13 @@ export function ContactSection() {
 
     if (!trimmedName || !trimmedEmail || !trimmedMessage) {
       setStatus('error');
-      setFeedback('Veuillez renseigner votre nom, votre adresse e-mail et votre message.');
+      setFeedback(contact.validationError);
       return;
     }
 
     setStatus('submitting');
     setFeedback('');
 
-    // Option 1 : Formspree (si configuré)
     if (contact.formspreeEndpoint) {
       try {
         const res = await fetch(contact.formspreeEndpoint, {
@@ -60,17 +55,17 @@ export function ContactSection() {
           body: JSON.stringify({
             name: trimmedName,
             email: trimmedEmail,
-            subject: trimmedSubject || 'Nouveau message depuis le portfolio',
+            subject: trimmedSubject || contact.defaultSubject,
             message: trimmedMessage,
           }),
         });
 
         if (!res.ok) {
-          throw new Error('Erreur réseau Formspree');
+          throw new Error('Formspree error');
         }
 
         setStatus('success');
-        setFeedback(`Merci ${trimmedName}, votre message a bien été envoyé à ${contact.email}.`);
+        setFeedback(contact.successMessage(trimmedName, contact.email));
         setName('');
         setEmail('');
         setSubject('');
@@ -78,14 +73,11 @@ export function ContactSection() {
         return;
       } catch {
         setStatus('error');
-        setFeedback(
-          "L'envoi automatique a échoué. Vous pouvez m'écrire directement sur lucson.luckson@gmail.com ou WhatsApp."
-        );
+        setFeedback(contact.autoSendError);
         return;
       }
     }
 
-    // Option 2 : Web3Forms (si configuré)
     if (contact.web3formsKey) {
       try {
         const res = await fetch('https://api.web3forms.com/submit', {
@@ -98,18 +90,18 @@ export function ContactSection() {
             access_key: contact.web3formsKey,
             name: trimmedName,
             email: trimmedEmail,
-            subject: trimmedSubject || 'Nouveau message depuis le portfolio',
+            subject: trimmedSubject || contact.defaultSubject,
             message: trimmedMessage,
           }),
         });
 
         const data = await res.json();
         if (!res.ok || !data.success) {
-          throw new Error('Erreur Web3Forms');
+          throw new Error('Web3Forms error');
         }
 
         setStatus('success');
-        setFeedback(`Merci ${trimmedName}, votre message a bien été transmis à ${contact.email}.`);
+        setFeedback(contact.web3SuccessMessage(trimmedName, contact.email));
         setName('');
         setEmail('');
         setSubject('');
@@ -117,19 +109,16 @@ export function ContactSection() {
         return;
       } catch {
         setStatus('error');
-        setFeedback(
-          "L'envoi automatique a échoué. Vous pouvez m'écrire directement sur lucson.luckson@gmail.com ou WhatsApp."
-        );
+        setFeedback(contact.autoSendError);
         return;
       }
     }
 
-    // Option 3 : Bascule mailto directe vers lucson.luckson@gmail.com
     const mailSubject = encodeURIComponent(
-      trimmedSubject || `Contact portfolio — ${trimmedName}`
+      trimmedSubject || contact.mailtoFallbackSubject(trimmedName)
     );
     const mailBody = encodeURIComponent(
-      `Nom : ${trimmedName}\nE-mail : ${trimmedEmail}\n\nMessage :\n${trimmedMessage}`
+      `Name / Nom : ${trimmedName}\nEmail : ${trimmedEmail}\n\nMessage :\n${trimmedMessage}`
     );
     const mailtoHref = `mailto:${contact.email}?subject=${mailSubject}&body=${mailBody}`;
 
@@ -140,9 +129,7 @@ export function ContactSection() {
     document.body.removeChild(anchor);
 
     setStatus('mailto-opened');
-    setFeedback(
-      `Votre messagerie a été ouverte avec le message prêt à envoyer à ${contact.email}.`
-    );
+    setFeedback(contact.mailtoOpenedMessage(contact.email));
   };
 
   return (
@@ -152,17 +139,16 @@ export function ContactSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Coordonnées directes */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
               <p className="font-mono text-xs font-medium tabular-nums text-blue-600 dark:text-blue-400">
                 06
               </p>
               <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-balance text-zinc-950 sm:text-3xl dark:text-white">
-                Contact
+                {contact.title}
               </h2>
               <p className="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-                Disponible pour de nouveaux projets web, missions de création de contenu ou opportunités en gestion des ressources humaines.
+                {contact.subtitle}
               </p>
 
               <div className="mt-8 space-y-3.5">
@@ -172,7 +158,7 @@ export function ContactSection() {
                   </span>
                   <div>
                     <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                      Localisation
+                      {contact.locationLabel}
                     </p>
                     <p className="text-sm font-semibold text-zinc-950 dark:text-white">
                       {contact.location}
@@ -187,7 +173,7 @@ export function ContactSection() {
                     </span>
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                        E-mail
+                        {contact.emailLabel}
                       </p>
                       <a
                         href={`mailto:${contact.email}`}
@@ -200,18 +186,18 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    aria-label="Copier l'adresse e-mail"
+                    aria-label={contact.copyAria}
                     className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 hover:border-blue-600 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-blue-400 dark:hover:text-blue-400"
                   >
                     {copiedEmail ? (
                       <>
                         <Check className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                        <span>Copié</span>
+                        <span>{contact.copiedButton}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Copier</span>
+                        <span>{contact.copyButton}</span>
                       </>
                     )}
                   </button>
@@ -229,7 +215,7 @@ export function ContactSection() {
                     </span>
                     <div>
                       <p className="text-xs font-medium text-zinc-400">
-                        WhatsApp direct
+                        {contact.whatsappLabel}
                       </p>
                       <p className="font-mono text-sm font-semibold tabular-nums text-white">
                         {contact.whatsappDisplay}
@@ -245,7 +231,6 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Formulaire de contact */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
@@ -254,20 +239,19 @@ export function ContactSection() {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-display text-lg font-semibold text-zinc-950 dark:text-white">
-                  Envoyer un message
+                  {contact.formTitle}
                 </h3>
                 <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                  * Champs requis
+                  {contact.requiredNote}
                 </span>
               </div>
 
-              {/* Sélecteurs rapides d'objet */}
               <div className="mt-5">
                 <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                  Sujet rapide
+                  {contact.quickSubjectLabel}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {QUICK_SUBJECTS.map((preset) => {
+                  {contact.quickSubjects.map((preset) => {
                     const isSelected = subject === preset;
                     return (
                       <button
@@ -293,7 +277,7 @@ export function ContactSection() {
                     htmlFor="contact-name"
                     className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
                   >
-                    Nom complet *
+                    {contact.nameLabel}
                   </label>
                   <input
                     id="contact-name"
@@ -302,7 +286,7 @@ export function ContactSection() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Votre nom"
+                    placeholder={contact.namePlaceholder}
                     className="theme-surface mt-2 block min-h-[44px] w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-blue-500"
                   />
                 </div>
@@ -312,7 +296,7 @@ export function ContactSection() {
                     htmlFor="contact-email"
                     className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
                   >
-                    Adresse e-mail *
+                    {contact.emailFieldLabel}
                   </label>
                   <input
                     id="contact-email"
@@ -321,7 +305,7 @@ export function ContactSection() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="vous@exemple.com"
+                    placeholder={contact.emailPlaceholder}
                     className="theme-surface mt-2 block min-h-[44px] w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-blue-500"
                   />
                 </div>
@@ -332,7 +316,7 @@ export function ContactSection() {
                   htmlFor="contact-subject"
                   className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
                 >
-                  Objet
+                  {contact.subjectLabel}
                 </label>
                 <input
                   id="contact-subject"
@@ -340,7 +324,7 @@ export function ContactSection() {
                   type="text"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  placeholder="Création de site, opportunité RH, collaboration..."
+                  placeholder={contact.subjectPlaceholder}
                   className="theme-surface mt-2 block min-h-[44px] w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-blue-500"
                 />
               </div>
@@ -350,7 +334,7 @@ export function ContactSection() {
                   htmlFor="contact-message"
                   className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
                 >
-                  Message *
+                  {contact.messageLabel}
                 </label>
                 <textarea
                   id="contact-message"
@@ -359,7 +343,7 @@ export function ContactSection() {
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Décrivez votre besoin ou votre proposition..."
+                  placeholder={contact.messagePlaceholder}
                   className="theme-surface mt-2 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-blue-500"
                 />
               </div>
@@ -390,7 +374,7 @@ export function ContactSection() {
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>
-                    {status === 'submitting' ? 'Envoi en cours...' : 'Envoyer le message'}
+                    {status === 'submitting' ? contact.submittingButton : contact.submitButton}
                   </span>
                 </button>
               </div>

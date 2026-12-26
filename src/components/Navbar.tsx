@@ -1,5 +1,7 @@
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import type { LocalizedContent } from '../data/translations';
+import type { Language } from '../hooks/useLanguage';
 import type { Theme } from '../hooks/useTheme';
 import { BrandLogo } from './BrandLogo';
 
@@ -13,7 +15,10 @@ interface NavbarProps {
   navItems: NavItem[];
   activeId: string;
   theme: Theme;
+  lang: Language;
+  copy: LocalizedContent['nav'];
   onToggleTheme: () => void;
+  onChangeLanguage: (lang: Language) => void;
   onNavigate: (id: string) => void;
 }
 
@@ -22,7 +27,10 @@ export function Navbar({
   navItems,
   activeId,
   theme,
+  lang,
+  copy,
   onToggleTheme,
+  onChangeLanguage,
   onNavigate,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -65,7 +73,7 @@ export function Navbar({
           : 'border-zinc-200/70 bg-white/85 dark:border-zinc-800/70 dark:bg-[#050505]/85'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:gap-8">
         {/* Zone 1 : Logo monogramme LN */}
         <a
           href="#accueil"
@@ -74,7 +82,7 @@ export function Navbar({
             setMobileOpen(false);
             onNavigate('accueil');
           }}
-          aria-label={`${brandName} — Retour à l'accueil`}
+          aria-label={copy.homeAria}
           title={brandName}
           className="group inline-flex shrink-0 items-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
         >
@@ -82,7 +90,7 @@ export function Navbar({
         </a>
 
         {/* Zone 2 : Liens de navigation concis sur une ligne */}
-        <nav aria-label="Navigation principale" className="hidden items-center gap-5 md:flex lg:gap-7">
+        <nav aria-label={copy.mainAria} className="hidden items-center gap-5 md:flex lg:gap-7">
           {navItems.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -112,23 +120,54 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Zone 3 : Bouton thème clair/sombre + ouverture menu mobile */}
+        {/* Zone 3 : Sélecteur FR/EN, bouton thème clair/sombre et menu mobile */}
         <div className="flex shrink-0 items-center gap-2">
+          <div
+            role="group"
+            aria-label={copy.switchLangAria}
+            className="theme-surface inline-flex h-10 shrink-0 items-center rounded-lg border border-zinc-200 bg-zinc-50 p-1 dark:border-zinc-800 dark:bg-zinc-900"
+          >
+            <button
+              type="button"
+              onClick={() => onChangeLanguage('fr')}
+              aria-pressed={lang === 'fr'}
+              className={`h-8 shrink-0 whitespace-nowrap rounded-md px-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 ${
+                lang === 'fr'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+              }`}
+            >
+              FR
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeLanguage('en')}
+              aria-pressed={lang === 'en'}
+              className={`h-8 shrink-0 whitespace-nowrap rounded-md px-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 ${
+                lang === 'en'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'}
-            className="theme-surface inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-zinc-200 bg-zinc-50 px-3 text-xs font-medium text-zinc-900 hover:border-blue-600/50 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-blue-500/50 dark:hover:bg-zinc-800"
+            aria-label={theme === 'dark' ? copy.switchToLightAria : copy.switchToDarkAria}
+            className="theme-surface inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 text-xs font-medium text-zinc-900 hover:border-blue-600/50 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:px-3 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-blue-500/50 dark:hover:bg-zinc-800"
           >
             {theme === 'dark' ? (
               <>
                 <Sun className="h-4 w-4 text-blue-400" aria-hidden="true" />
-                <span>Clair</span>
+                <span className="hidden sm:inline">{copy.lightLabel}</span>
               </>
             ) : (
               <>
                 <Moon className="h-4 w-4 text-blue-600" aria-hidden="true" />
-                <span>Sombre</span>
+                <span className="hidden sm:inline">{copy.darkLabel}</span>
               </>
             )}
           </button>
@@ -138,7 +177,7 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
-            aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-label={mobileOpen ? copy.closeMenuAria : copy.openMenuAria}
             className="theme-surface inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 md:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
           >
             {mobileOpen ? (
@@ -165,7 +204,7 @@ export function Navbar({
       {mobileOpen && (
         <nav
           id="mobile-navigation"
-          aria-label="Navigation mobile"
+          aria-label={copy.mobileAria}
           className="theme-surface border-t border-zinc-200 bg-white px-4 py-3 md:hidden dark:border-zinc-800 dark:bg-[#050505]"
         >
           <div className="flex flex-col gap-1">
@@ -190,7 +229,7 @@ export function Navbar({
                   <span>{item.label}</span>
                   {isActive && (
                     <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">
-                      Actif
+                      {copy.activeLabel}
                     </span>
                   )}
                 </a>

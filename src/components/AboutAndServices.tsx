@@ -1,5 +1,5 @@
 import { ArrowRight, Globe, Layers, Megaphone, PenTool, Users } from 'lucide-react';
-import { PORTFOLIO_DATA } from '../data/portfolioData';
+import type { LocalizedContent } from '../data/translations';
 
 const SERVICE_ICONS: Record<string, typeof Globe> = {
   wordpress: Globe,
@@ -9,25 +9,15 @@ const SERVICE_ICONS: Record<string, typeof Globe> = {
   'hr-support': Users,
 };
 
-export function AboutAndServices() {
-  const { about, services } = PORTFOLIO_DATA;
+interface AboutAndServicesProps {
+  about: LocalizedContent['about'];
+  services: LocalizedContent['services'];
+}
 
-  const pillars = [
-    {
-      index: '01',
-      title: 'Fondamentaux RH',
-      text: 'Administration du personnel, suivi des dossiers, recrutement, intégration et gestion des talents.',
-    },
-    {
-      index: '02',
-      title: 'Compétences digitales et IA',
-      text: 'WordPress, SaaS, SEO, community management, création de contenu et usage de ChatGPT et Claude.',
-    },
-  ];
-
+export function AboutAndServices({ about, services }: AboutAndServicesProps) {
   return (
     <>
-      {/* À propos */}
+      {/* À propos / About */}
       <section
         id="a-propos"
         className="reveal-section theme-surface border-t border-zinc-200/80 py-16 sm:py-24 dark:border-zinc-800/80"
@@ -49,7 +39,7 @@ export function AboutAndServices() {
               </p>
 
               <div className="mt-10 grid grid-cols-1 gap-6 border-t border-zinc-200/80 pt-8 sm:grid-cols-2 dark:border-zinc-800/80">
-                {pillars.map((pillar) => (
+                {about.pillars.map((pillar) => (
                   <div key={pillar.index}>
                     <p className="font-display flex items-baseline gap-2.5 text-base font-semibold text-zinc-950 dark:text-white">
                       <span className="font-mono text-xs tabular-nums text-blue-600 dark:text-blue-400">
@@ -68,7 +58,7 @@ export function AboutAndServices() {
         </div>
       </section>
 
-      {/* Services — Grille 3×2 équilibrée avec carte d'action */}
+      {/* Services */}
       <section
         id="services"
         className="reveal-section theme-surface border-t border-zinc-200/80 bg-zinc-50/70 py-16 sm:py-24 dark:border-zinc-800/80 dark:bg-zinc-950/60"
@@ -80,16 +70,16 @@ export function AboutAndServices() {
                 02
               </p>
               <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-balance text-zinc-950 sm:text-3xl dark:text-white">
-                Services
+                {services.title}
               </h2>
               <p className="mt-2 text-base text-zinc-600 dark:text-zinc-400">
-                Accompagnement opérationnel pour entreprises, institutions et porteurs de projets.
+                {services.subtitle}
               </p>
             </div>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, index) => {
+            {services.items.map((service, index) => {
               const Icon = SERVICE_ICONS[service.id] ?? Globe;
               const orderLabel = String(index + 1).padStart(2, '0');
 
@@ -121,25 +111,24 @@ export function AboutAndServices() {
               );
             })}
 
-            {/* Carte d'action pour équilibrer la grille 3×2 */}
             <a
               href="#contact"
               className="interactive-card group flex h-full flex-col justify-between rounded-2xl border border-zinc-900 bg-zinc-950 p-6 text-white hover:border-blue-500 hover:shadow-lg hover:shadow-blue-600/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:p-7 dark:border-blue-500/40 dark:bg-blue-600 dark:hover:bg-blue-500"
             >
               <div>
                 <p className="text-xs font-medium text-blue-400 dark:text-blue-100">
-                  Collaboration
+                  {services.ctaCard.kicker}
                 </p>
                 <h3 className="font-display mt-3 text-xl font-semibold text-white">
-                  Un projet web ou un besoin RH ?
+                  {services.ctaCard.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-300 dark:text-blue-50">
-                  Échangeons directement sur vos objectifs et vos délais.
+                  {services.ctaCard.text}
                 </p>
               </div>
 
               <div className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white">
-                <span>Me contacter</span>
+                <span>{services.ctaCard.button}</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"

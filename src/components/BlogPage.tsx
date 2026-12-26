@@ -1,10 +1,12 @@
 import { ArrowLeft, BookOpen } from 'lucide-react';
+import type { LocalizedContent } from '../data/translations';
 
 interface BlogPageProps {
+  copy: LocalizedContent['blogPage'];
   onBackHome: () => void;
 }
 
-export function BlogPage({ onBackHome }: BlogPageProps) {
+export function BlogPage({ copy, onBackHome }: BlogPageProps) {
   return (
     <section
       id="blog"
@@ -22,15 +24,15 @@ export function BlogPage({ onBackHome }: BlogPageProps) {
           </div>
 
           <p className="mt-6 text-xs font-medium tracking-wide text-blue-600 dark:text-blue-400">
-            Blog
+            {copy.kicker}
           </p>
 
           <h1 className="font-display mt-3 text-3xl font-bold tracking-tight text-balance text-zinc-950 sm:text-5xl dark:text-white">
-            Disponible bientôt
+            {copy.title}
           </h1>
 
           <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Cette page est en cours de préparation. Les articles seront publiés ici prochainement.
+            {copy.text}
           </p>
 
           <div className="mt-9">
@@ -40,7 +42,7 @@ export function BlogPage({ onBackHome }: BlogPageProps) {
               className="inline-flex min-h-[46px] items-center gap-2 whitespace-nowrap rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:bg-blue-700 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-blue-600 dark:hover:bg-blue-500"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>Retour au portfolio</span>
+              <span>{copy.backButton}</span>
             </button>
           </div>
         </div>

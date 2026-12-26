@@ -1,13 +1,14 @@
-import { PORTFOLIO_DATA } from '../data/portfolioData';
+import type { LocalizedContent } from '../data/translations';
 
-const LEVEL_WIDTH: Record<string, string> = {
-  Professionnel: 'w-full',
-  Intermédiaire: 'w-2/3',
-};
+interface ExperienceAndEducationProps {
+  education: LocalizedContent['education'];
+  languages: LocalizedContent['languages'];
+}
 
-export function ExperienceAndEducation() {
-  const { education, languages } = PORTFOLIO_DATA;
-
+export function ExperienceAndEducation({
+  education,
+  languages,
+}: ExperienceAndEducationProps) {
   return (
     <section
       id="formation"
@@ -15,17 +16,17 @@ export function ExperienceAndEducation() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Formation */}
+          {/* Formation / Education */}
           <div className="lg:col-span-7">
             <p className="font-mono text-xs font-medium tabular-nums text-blue-600 dark:text-blue-400">
               04
             </p>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-balance text-zinc-950 sm:text-3xl dark:text-white">
-              Formation
+              {education.title}
             </h2>
 
             <div className="theme-surface mt-6 divide-y divide-zinc-200/80 overflow-hidden rounded-2xl border border-zinc-200/90 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900/90">
-              {education.map((edu) => (
+              {education.items.map((edu) => (
                 <article
                   key={edu.id}
                   className="grid grid-cols-1 gap-2 p-6 transition-colors hover:bg-zinc-50/80 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:p-7 dark:hover:bg-zinc-800/40"
@@ -46,18 +47,18 @@ export function ExperienceAndEducation() {
             </div>
           </div>
 
-          {/* Langues */}
+          {/* Langues / Languages */}
           <div className="lg:col-span-5">
             <p className="font-mono text-xs font-medium tabular-nums text-blue-600 dark:text-blue-400">
               05
             </p>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-balance text-zinc-950 sm:text-3xl dark:text-white">
-              Langues
+              {languages.title}
             </h2>
 
             <div className="theme-surface mt-6 rounded-2xl border border-zinc-200/90 bg-white p-6 sm:p-7 dark:border-zinc-800 dark:bg-zinc-900/90">
               <ul className="space-y-5">
-                {languages.map((lang) => (
+                {languages.items.map((lang) => (
                   <li key={lang.id}>
                     <div className="flex items-baseline justify-between gap-4">
                       <span className="font-display text-sm font-semibold text-zinc-950 dark:text-white">
@@ -72,9 +73,7 @@ export function ExperienceAndEducation() {
                       className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800"
                     >
                       <div
-                        className={`h-full rounded-full bg-blue-600 dark:bg-blue-500 ${
-                          LEVEL_WIDTH[lang.level] ?? 'w-1/2'
-                        }`}
+                        className={`h-full rounded-full bg-blue-600 dark:bg-blue-500 ${lang.barWidth}`}
                       />
                     </div>
                   </li>

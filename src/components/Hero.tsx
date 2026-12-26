@@ -1,10 +1,14 @@
 import { ArrowRight, Download } from 'lucide-react';
 import { useState } from 'react';
-import { PORTFOLIO_DATA } from '../data/portfolioData';
+import type { LocalizedContent } from '../data/translations';
 import { usePrefersReducedMotion, useTypewriter } from '../hooks/useTypewriter';
 
-export function Hero() {
-  const { identity, contact, languages } = PORTFOLIO_DATA;
+interface HeroProps {
+  identity: LocalizedContent['identity'];
+  location: string;
+}
+
+export function Hero({ identity, location }: HeroProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const typedRole = useTypewriter(identity.roles, prefersReducedMotion);
 
@@ -26,48 +30,20 @@ export function Hero() {
         link.click();
         document.body.removeChild(link);
       } else {
-        setCvNotice(
-          'Le fichier cv.pdf n’est pas encore déposé sur le serveur. Contactez-moi ci-dessous pour le recevoir directement par e-mail ou WhatsApp.'
-        );
+        setCvNotice(identity.cvMissingNotice);
       }
     } catch {
-      setCvNotice(
-        'Impossible d’accéder au fichier cv.pdf pour le moment. Contactez-moi ci-dessous pour le recevoir directement.'
-      );
+      setCvNotice(identity.cvErrorNotice);
     } finally {
       setCheckingCv(false);
     }
   };
-
-  const overviewStrip = [
-    {
-      label: 'Formation',
-      value: 'Licence en GRH',
-      detail: 'ISC Lubumbashi · 2026',
-    },
-    {
-      label: 'Domaines',
-      value: 'Web & Ressources humaines',
-      detail: 'WordPress · SaaS · SEO · IA',
-    },
-    {
-      label: 'Langues',
-      value: `${languages.length} langues`,
-      detail: 'Français · Swahili · Lingala · Anglais',
-    },
-    {
-      label: 'Base',
-      value: contact.location,
-      detail: 'E-mail & WhatsApp directs',
-    },
-  ];
 
   return (
     <section
       id="accueil"
       className="editorial-grid-bg relative pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20"
     >
-      {/* Fondu bas doux pour intégrer la grille architecturale au fond */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white to-transparent dark:from-[#050505]"
@@ -78,18 +54,17 @@ export function Hero() {
           {/* Colonne gauche : Identité, métiers animés, accroche, actions */}
           <div className="order-2 flex flex-col justify-center lg:order-1 lg:col-span-7">
             <p className="text-xs font-medium tracking-wide text-zinc-500 dark:text-zinc-400">
-              {contact.location}
+              {location}
               <span aria-hidden="true" className="mx-2 text-zinc-300 dark:text-zinc-700">
                 ·
               </span>
-              Portfolio professionnel
+              {identity.portfolioLabel}
             </p>
 
             <h1 className="font-display mt-3 text-4xl font-bold tracking-tight text-balance text-zinc-950 sm:text-5xl lg:text-6xl dark:text-white">
               {identity.name}
             </h1>
 
-            {/* Animation d'écriture séquentielle des métiers */}
             <div className="mt-4 min-h-[2.25rem] sm:min-h-[2.5rem]">
               <p
                 aria-label={identity.roles.join(' · ')}
@@ -115,7 +90,7 @@ export function Hero() {
                 href="#contact"
                 className="inline-flex min-h-[46px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-blue-600 dark:hover:bg-blue-500"
               >
-                <span>Travaillons ensemble</span>
+                <span>{identity.ctaWork}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
@@ -126,7 +101,7 @@ export function Hero() {
                 className="theme-surface inline-flex min-h-[46px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-zinc-300 bg-white px-6 py-2.5 text-sm font-semibold text-zinc-900 hover:border-blue-600 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:border-blue-400 dark:hover:text-blue-400"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
-                <span>{checkingCv ? 'Vérification...' : 'Télécharger mon CV'}</span>
+                <span>{checkingCv ? identity.ctaCvChecking : identity.ctaCv}</span>
               </button>
             </div>
 
@@ -155,16 +130,16 @@ export function Hero() {
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-zinc-950 via-zinc-900 to-blue-950 p-6 text-center text-white">
                   <p className="font-display text-2xl font-bold">{identity.name}</p>
-                  <p className="mt-1 text-sm text-blue-300">{contact.location}</p>
+                  <p className="mt-1 text-sm text-blue-300">{location}</p>
                 </div>
               )}
             </div>
           </div>
         </div>
 
-        {/* Bandeau synthétique 4 colonnes sous le split — 100 % issu des faits fournis */}
+        {/* Bandeau synthétique 4 colonnes */}
         <div className="theme-surface mt-12 grid grid-cols-1 divide-y divide-zinc-200/80 rounded-2xl border border-zinc-200/80 bg-white/95 sm:grid-cols-2 sm:divide-y-0 lg:mt-14 lg:grid-cols-4 lg:divide-x dark:divide-zinc-800/80 dark:border-zinc-800/80 dark:bg-zinc-950/85">
-          {overviewStrip.map((item) => (
+          {identity.overviewStrip.map((item) => (
             <div key={item.label} className="px-5 py-5 sm:px-6">
               <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                 {item.label}

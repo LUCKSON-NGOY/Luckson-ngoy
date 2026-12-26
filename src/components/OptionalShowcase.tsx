@@ -1,11 +1,13 @@
 import { ArrowUpRight } from 'lucide-react';
-import { PORTFOLIO_DATA } from '../data/portfolioData';
+import type { LocalizedContent } from '../data/translations';
 
-export function OptionalShowcase() {
-  const { projects, blog } = PORTFOLIO_DATA.optional;
+interface OptionalShowcaseProps {
+  optional: LocalizedContent['optional'];
+}
 
-  const hasProjects = projects.length > 0;
-  const hasBlog = blog.length > 0;
+export function OptionalShowcase({ optional }: OptionalShowcaseProps) {
+  const hasProjects = optional.projects.length > 0;
+  const hasBlog = optional.blog.length > 0;
 
   if (!hasProjects && !hasBlog) {
     return null;
@@ -13,7 +15,6 @@ export function OptionalShowcase() {
 
   return (
     <>
-
       {hasProjects && (
         <section
           id="projets"
@@ -21,10 +22,10 @@ export function OptionalShowcase() {
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-white">
-              Projets
+              {optional.projectsTitle}
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {projects.map((project) => (
+              {optional.projects.map((project) => (
                 <a
                   key={project.name}
                   href={project.url}
@@ -55,15 +56,15 @@ export function OptionalShowcase() {
 
       {hasBlog && (
         <section
-          id="blog"
+          id="blog-articles"
           className="reveal-section theme-surface border-t border-zinc-200/80 bg-zinc-50/70 py-16 sm:py-20 dark:border-zinc-800/80 dark:bg-zinc-950/60"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-white">
-              Blog
+              {optional.blogTitle}
             </h2>
             <div className="mt-8 divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900/90">
-              {blog.map((post) => (
+              {optional.blog.map((post) => (
                 <a
                   key={post.url}
                   href={post.url}
