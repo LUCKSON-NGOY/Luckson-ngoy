@@ -2,14 +2,14 @@
   "name": "Luckson Ngoy — Web & RH",
   "short_name": "Luckson Ngoy",
   "description": "Portfolio professionnel de Luckson Ngoy : Webmaster, Développeur web, Gestionnaire RH, YouTubeur, Créateur de contenus et Blogueur à Lubumbashi, RDC.",
-  "start_url": "/",
+  "start_url": ".",
   "display": "standalone",
   "background_color": "#FBF6F1",
   "theme_color": "#1D18A8",
   "lang": "fr",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "./favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

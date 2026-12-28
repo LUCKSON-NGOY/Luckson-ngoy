@@ -222,7 +222,7 @@ const SHARED_MEDIA = {
   whatsappDisplay: '+243 977 235 239',
   whatsappUrl: 'https://wa.me/243977235239',
   location: 'Lubumbashi, RDC',
-  cvUrl: '/cv.pdf',
+  cvUrl: './cv.pdf',
   formspreeEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT || '',
   web3formsKey: import.meta.env.VITE_WEB3FORMS_KEY || '',
 };
