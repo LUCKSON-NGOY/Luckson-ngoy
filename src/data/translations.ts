@@ -1,5 +1,11 @@
-import lucksonPortrait from '../assets/luckson-portrait.png';
-import youtubeRevenusImg from '../assets/youtube-revenus.png';
+import lucksonPortrait from '../assets/luckson-portrait.avif';
+import youtubeRevenusImg from '../assets/youtube-revenus.avif';
+import poleRhImg from '../assets/images/pole_rh_office_1798439222229.avif';
+import poleDigitalImg from '../assets/images/pole_digital_web_1798439223044.avif';
+import poleIaImg from '../assets/images/pole_ia_workspace_1798439222799.avif';
+import poleYoutubeImg from '../assets/images/pole_youtube_creator_1798439222782.avif';
+import poleOutilsImg from '../assets/images/pole_outils_bureautique_1798439223912.avif';
+import poleAtoutsImg from '../assets/images/pole_atouts_strategy_1798439223473.avif';
 import type { Language } from '../hooks/useLanguage';
 
 export interface ServiceItem {
@@ -23,6 +29,8 @@ export interface SkillGroup {
   id: string;
   category: string;
   description: string;
+  image: string;
+  imageAlt: string;
   items: SkillItem[];
   proof?: SkillProof;
 }
@@ -32,6 +40,7 @@ export interface EducationItem {
   year: string;
   degree: string;
   institution: string;
+  certificateUrl?: string;
 }
 
 export interface LanguageProficiencyItem {
@@ -95,6 +104,12 @@ export interface LocalizedContent {
       value: string;
       detail: string;
     }>;
+    rotatorPrefix: string;
+    rotatorWords: string[];
+    mockupAiTitle: string;
+    mockupAiPrompt: string;
+    mockupAiReply: string;
+    toolsMarquee: string[];
   };
   about: {
     title: string;
@@ -126,6 +141,7 @@ export interface LocalizedContent {
   };
   education: {
     title: string;
+    verifyCertificateLabel: string;
     items: EducationItem[];
   };
   languages: {
@@ -180,6 +196,19 @@ export interface LocalizedContent {
     mailtoOpenedMessage: (email: string) => string;
     formspreeEndpoint: string;
     web3formsKey: string;
+  };
+  midBand: {
+    kicker: string;
+    title: string;
+    text: string;
+    button: string;
+  };
+  orangeCta: {
+    kicker: string;
+    title: string;
+    text: string;
+    primaryButton: string;
+    whatsappButton: string;
   };
   footer: {
     backToTop: string;
@@ -267,6 +296,25 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           detail: 'E-mail & WhatsApp directs',
         },
       ],
+      rotatorPrefix: 'Solutions pour vos',
+      rotatorWords: ['sites web.', 'projets RH.', 'contenus.', 'outils IA.', 'sites web.'],
+      mockupAiTitle: 'Assistant IA',
+      mockupAiPrompt: 'Structurer un projet ?',
+      mockupAiReply: 'ChatGPT & Claude prêts.',
+      toolsMarquee: [
+        'WordPress',
+        'SaaS',
+        'SEO',
+        'YouTube Studio',
+        'Canva',
+        'ChatGPT',
+        'Claude',
+        'Recrutement',
+        'Contrats RH',
+        'Excel',
+        'Word',
+        'PowerPoint',
+      ],
     },
     about: {
       title: 'À propos',
@@ -332,6 +380,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           id: 'rh',
           category: 'RH',
           description: 'Structuration de la fonction ressources humaines, du recrutement jusqu’au suivi administratif quotidien.',
+          image: poleRhImg,
+          imageAlt: 'Dossiers de ressources humaines organisés sur un bureau chaleureux',
           items: [
             {
               name: 'Administration du personnel',
@@ -375,6 +425,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           id: 'digital',
           category: 'Digital',
           description: 'Création de présence en ligne et visibilité durable grâce aux outils web et éditoriaux.',
+          image: poleDigitalImg,
+          imageAlt: 'Ordinateur de conception web sur un bureau lumineux aux accents orange et bleu',
           items: [
             {
               name: 'WordPress',
@@ -406,6 +458,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           id: 'ia',
           category: 'IA',
           description: 'Utilisation pratique de l’intelligence artificielle pour accélérer la rédaction, l’analyse et la productivité.',
+          image: poleIaImg,
+          imageAlt: 'Prisme optique lumineux et poste de travail minimaliste dédié à l’intelligence artificielle',
           items: [
             {
               name: 'ChatGPT',
@@ -421,6 +475,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           id: 'youtube',
           category: 'YouTube',
           description: 'Maîtrise complète du cycle de production et de croissance d’une chaîne YouTube professionnelle.',
+          image: poleYoutubeImg,
+          imageAlt: 'Studio vidéo YouTube avec caméra sur trépied et microphone professionnel',
           items: [
             {
               name: 'Stratégie éditoriale et ligne de chaîne',
@@ -469,6 +525,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           id: 'outils',
           category: 'Outils',
           description: 'Maîtrise quotidienne de la suite bureautique pour documenter, analyser et présenter efficacement.',
+          image: poleOutilsImg,
+          imageAlt: 'Tablette présentant un graphique, carnet de notes et stylo sur un plateau en bois',
           items: [
             {
               name: 'Word',
@@ -488,6 +546,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           id: 'atouts',
           category: 'Atouts',
           description: 'Qualités transversales qui renforcent la fiabilité et l’efficacité au sein d’une équipe ou d’un projet.',
+          image: poleAtoutsImg,
+          imageAlt: 'Blocs géométriques minimalistes et boussole en laiton symbolisant l’analyse et l’initiative',
           items: [
             {
               name: "Esprit d'analyse",
@@ -503,12 +563,27 @@ export const CONTENT: Record<Language, LocalizedContent> = {
     },
     education: {
       title: 'Formation',
+      verifyCertificateLabel: 'Vérifier mon certificat',
       items: [
         {
           id: 'isc-2026',
           year: '2026',
           degree: 'Licence en GRH',
           institution: 'ISC Lubumbashi',
+        },
+        {
+          id: 'claude-101',
+          year: 'Certificat',
+          degree: 'Claude 101',
+          institution: 'Skilljar',
+          certificateUrl: 'https://verify.skilljar.com/c/jusjt9i5rzt2',
+        },
+        {
+          id: 'marketing-influence',
+          year: 'Certificat',
+          degree: "Marketing d'influence",
+          institution: 'Cursa',
+          certificateUrl: 'https://cursa.app/fr/mon-certificat/certec8a21e090b6fb1e9bb56c662180e9c1',
         },
         {
           id: 'eloges-2014',
@@ -575,6 +650,19 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       mailtoOpenedMessage: (email) => `Votre messagerie a été ouverte avec le message prêt à envoyer à ${email}.`,
       formspreeEndpoint: SHARED_MEDIA.formspreeEndpoint,
       web3formsKey: SHARED_MEDIA.web3formsKey,
+    },
+    midBand: {
+      kicker: 'Web · RH · Contenu',
+      title: 'Besoin d’un appui concret sur votre prochain projet ?',
+      text: 'De la mise en ligne WordPress ou SaaS au suivi administratif RH et à la création vidéo YouTube, échangeons simplement.',
+      button: 'Discuter du projet',
+    },
+    orangeCta: {
+      kicker: 'Disponible maintenant',
+      title: 'Donnons vie à vos projets web et RH.',
+      text: 'Basé à Lubumbashi, RDC — réponse rapide par e-mail ou directement sur WhatsApp.',
+      primaryButton: 'Envoyer un message',
+      whatsappButton: 'Écrire sur WhatsApp',
     },
     footer: {
       backToTop: 'Haut de page ↑',
@@ -649,6 +737,25 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           detail: 'Direct email & WhatsApp',
         },
       ],
+      rotatorPrefix: 'Solutions for your',
+      rotatorWords: ['websites.', 'HR projects.', 'content.', 'AI tools.', 'websites.'],
+      mockupAiTitle: 'AI Assistant',
+      mockupAiPrompt: 'Structure a plan?',
+      mockupAiReply: 'ChatGPT & Claude ready.',
+      toolsMarquee: [
+        'WordPress',
+        'SaaS',
+        'SEO',
+        'YouTube Studio',
+        'Canva',
+        'ChatGPT',
+        'Claude',
+        'Recruitment',
+        'HR Contracts',
+        'Excel',
+        'Word',
+        'PowerPoint',
+      ],
     },
     about: {
       title: 'About',
@@ -714,6 +821,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           id: 'rh',
           category: 'HR',
           description: 'Structuring the human resources function, from recruitment to day-to-day administrative follow-up.',
+          image: poleRhImg,
+          imageAlt: 'Organized human resources folders on a warm minimalist desk',
           items: [
             {
               name: 'Personnel administration',
@@ -757,6 +866,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           id: 'digital',
           category: 'Digital',
           description: 'Building an effective online presence and lasting visibility through web and editorial tools.',
+          image: poleDigitalImg,
+          imageAlt: 'Web design laptop on a sunlit desk with orange and royal blue accents',
           items: [
             {
               name: 'WordPress',
@@ -788,6 +899,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           id: 'ia',
           category: 'AI',
           description: 'Practical use of artificial intelligence to speed up writing, analysis, and productivity.',
+          image: poleIaImg,
+          imageAlt: 'Optical glass prism refracting soft light on a minimalist AI workstation',
           items: [
             {
               name: 'ChatGPT',
@@ -803,6 +916,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           id: 'youtube',
           category: 'YouTube',
           description: 'End-to-end mastery of producing and growing a professional YouTube channel.',
+          image: poleYoutubeImg,
+          imageAlt: 'YouTube creator studio setup with mirrorless camera and condenser microphone',
           items: [
             {
               name: 'Channel strategy & positioning',
@@ -851,6 +966,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           id: 'outils',
           category: 'Tools',
           description: 'Everyday command of office software for documenting, analyzing, and presenting clearly.',
+          image: poleOutilsImg,
+          imageAlt: 'Tablet showing a clean chart beside a cream notebook and pen on a walnut tray',
           items: [
             {
               name: 'Word',
@@ -870,6 +987,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           id: 'atouts',
           category: 'Strengths',
           description: 'Core qualities that strengthen reliability and impact across teams and projects.',
+          image: poleAtoutsImg,
+          imageAlt: 'Minimalist geometric blocks and brass compass symbolizing analysis and initiative',
           items: [
             {
               name: 'Analytical mindset',
@@ -885,12 +1004,27 @@ export const CONTENT: Record<Language, LocalizedContent> = {
     },
     education: {
       title: 'Education',
+      verifyCertificateLabel: 'Verify my certificate',
       items: [
         {
           id: 'isc-2026',
           year: '2026',
           degree: "Bachelor's in HRM",
           institution: 'ISC Lubumbashi',
+        },
+        {
+          id: 'claude-101',
+          year: 'Certificate',
+          degree: 'Claude 101',
+          institution: 'Skilljar',
+          certificateUrl: 'https://verify.skilljar.com/c/jusjt9i5rzt2',
+        },
+        {
+          id: 'marketing-influence',
+          year: 'Certificate',
+          degree: 'Influencer Marketing',
+          institution: 'Cursa',
+          certificateUrl: 'https://cursa.app/fr/mon-certificat/certec8a21e090b6fb1e9bb56c662180e9c1',
         },
         {
           id: 'eloges-2014',
@@ -957,6 +1091,19 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       mailtoOpenedMessage: (email) => `Your email client has opened with your message ready to send to ${email}.`,
       formspreeEndpoint: SHARED_MEDIA.formspreeEndpoint,
       web3formsKey: SHARED_MEDIA.web3formsKey,
+    },
+    midBand: {
+      kicker: 'Web · HR · Content',
+      title: 'Need hands-on support for your next project?',
+      text: 'From launching a WordPress or SaaS site to HR administration and YouTube content creation, let’s talk directly.',
+      button: 'Discuss your project',
+    },
+    orangeCta: {
+      kicker: 'Available now',
+      title: 'Let’s bring your web and HR projects to life.',
+      text: 'Based in Lubumbashi, DRC — quick response via email or directly on WhatsApp.',
+      primaryButton: 'Send a message',
+      whatsappButton: 'Message on WhatsApp',
     },
     footer: {
       backToTop: 'Back to top ↑',

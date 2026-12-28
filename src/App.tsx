@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AboutAndServices } from './components/AboutAndServices';
+import { AboutAndLanguagesSection, ServicesSection } from './components/AboutAndServices';
+import { MidCtaBand, OrangeCtaBand, ToolsMarquee } from './components/ArreaBands';
 import { BlogPage } from './components/BlogPage';
 import { BrandLogo } from './components/BrandLogo';
 import { ContactSection } from './components/ContactSection';
-import { ExperienceAndEducation } from './components/ExperienceAndEducation';
+import { EducationSection } from './components/ExperienceAndEducation';
 import { Hero } from './components/Hero';
 import { Navbar, type NavItem } from './components/Navbar';
 import { OptionalShowcase } from './components/OptionalShowcase';
@@ -134,7 +135,7 @@ export default function App() {
   );
 
   return (
-    <div className="theme-surface min-h-screen bg-white text-zinc-950 dark:bg-[#050505] dark:text-zinc-50">
+    <div className="theme-surface min-h-screen bg-white text-[#16141C] dark:bg-[#050409] dark:text-[#FBF6F1]">
       <Navbar
         brandName={content.identity.name}
         navItems={navItems}
@@ -156,21 +157,28 @@ export default function App() {
         ) : (
           <>
             <Hero identity={content.identity} location={content.contact.location} />
-            <AboutAndServices about={content.about} services={content.services} />
-            <SkillsSection skills={content.skills} />
-            <ExperienceAndEducation
-              education={content.education}
+            <AboutAndLanguagesSection
+              about={content.about}
               languages={content.languages}
             />
+            <ServicesSection services={content.services} />
+            <MidCtaBand copy={content.midBand} />
+            <SkillsSection skills={content.skills} />
+            <EducationSection education={content.education} />
+            <ToolsMarquee items={content.identity.toolsMarquee} />
             <OptionalShowcase optional={content.optional} />
+            <OrangeCtaBand
+              copy={content.orangeCta}
+              whatsappUrl={content.contact.whatsappUrl}
+            />
             <ContactSection contact={content.contact} />
           </>
         )}
       </main>
 
-      <footer className="theme-surface border-t border-zinc-200/80 bg-zinc-50/70 py-10 dark:border-zinc-800/80 dark:bg-zinc-950/60">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
-          <div className="flex items-center gap-3">
+      <footer className="bg-[#050409] py-12 text-white dark:border-t dark:border-[#1E1A2A]">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 sm:flex-row sm:items-center sm:px-6">
+          <div className="flex items-center gap-3.5">
             <a
               href="#accueil"
               onClick={(event) => {
@@ -178,17 +186,17 @@ export default function App() {
                 handleNavigate('accueil');
               }}
               aria-label={content.nav.homeAria}
-              className="group inline-flex shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+              className="group inline-flex shrink-0 items-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B52E6]"
             >
               <BrandLogo size="sm" />
             </a>
             <div>
-              <p className="font-display text-sm font-bold text-zinc-950 dark:text-white">
+              <p className="font-display text-sm font-extrabold text-white">
                 {content.identity.name}
               </p>
-              <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="mt-0.5 text-xs text-[#B9B4C4]">
                 {content.contact.location}
-                <span aria-hidden="true" className="mx-2 text-zinc-300 dark:text-zinc-700">
+                <span aria-hidden="true" className="mx-2 text-white/25">
                   ·
                 </span>
                 {content.contact.email}
@@ -196,7 +204,7 @@ export default function App() {
             </div>
           </div>
 
-          <nav aria-label={content.nav.footerAria} className="flex flex-wrap items-center gap-5 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+          <nav aria-label={content.nav.footerAria} className="flex flex-wrap items-center gap-5 text-xs font-semibold text-[#D5D0DE]">
             {navItems.map((item) => (
               <a
                 key={item.id}
@@ -205,7 +213,7 @@ export default function App() {
                   event.preventDefault();
                   handleNavigate(item.id);
                 }}
-                className="transition-colors hover:text-blue-600 dark:hover:text-blue-400"
+                className="font-display transition-colors hover:text-[#4F6BFF]"
               >
                 {item.label}
               </a>
@@ -218,7 +226,7 @@ export default function App() {
               event.preventDefault();
               handleNavigate('accueil');
             }}
-            className="text-xs font-semibold text-zinc-700 transition-colors hover:text-blue-600 dark:text-zinc-300 dark:hover:text-blue-400"
+            className="font-display text-xs font-bold text-[#7C8BFF] transition-colors hover:text-white"
           >
             © {new Date().getFullYear()} · {content.footer.backToTop}
           </a>

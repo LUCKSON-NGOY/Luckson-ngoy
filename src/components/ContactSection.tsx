@@ -135,122 +135,126 @@ export function ContactSection({ contact }: ContactSectionProps) {
   return (
     <section
       id="contact"
-      className="reveal-section theme-surface border-t border-zinc-200/80 bg-white py-16 sm:py-24 dark:border-zinc-800/80 dark:bg-[#050505]"
+      className="reveal-section theme-surface bg-[#FBF6F1] py-16 sm:py-24 dark:bg-[#050409]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col justify-between lg:col-span-5">
-            <div>
-              <p className="font-mono text-xs font-medium tabular-nums text-blue-600 dark:text-blue-400">
-                06
-              </p>
-              <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-balance text-zinc-950 sm:text-3xl dark:text-white">
-                {contact.title}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-                {contact.subtitle}
-              </p>
+        {/* Grande bannière divisée signature Arréa (rounded 36px) */}
+        <div className="overflow-hidden rounded-[36px] border border-[#ECE6DF] bg-white shadow-[0_40px_80px_-50px_rgba(5,4,9,0.35)] dark:border-[#241F32] dark:bg-[#12101A] dark:shadow-[0_40px_80px_-45px_rgba(0,0,0,0.85)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Panneau gauche sombre nuit Arréa */}
+            <div className="relative flex flex-col justify-between bg-[#050409] p-7 text-white sm:p-11 lg:col-span-5" style={{ backgroundImage: 'radial-gradient(420px 320px at 80% 10%, rgba(59,82,230,0.28) 0%, rgba(5,4,9,0) 70%), radial-gradient(360px 280px at 0% 100%, rgba(37,31,194,0.28) 0%, rgba(5,4,9,0) 70%)' }}>
+              <div>
+                <p className="font-display text-xs font-bold tracking-[0.2em] text-[#7C8BFF] uppercase">
+                  05
+                </p>
+                <h2 className="font-display mt-3 text-3xl font-extrabold tracking-[-0.025em] text-balance text-white sm:text-4xl">
+                  {contact.title}
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-[#D5D0DE] sm:text-base">
+                  {contact.subtitle}
+                </p>
 
-              <div className="mt-8 space-y-3.5">
-                <div className="theme-surface flex items-center gap-3.5 rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/70">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-blue-600 ring-1 ring-zinc-200/80 dark:bg-zinc-950 dark:text-blue-400 dark:ring-zinc-800">
-                    <MapPin className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                      {contact.locationLabel}
-                    </p>
-                    <p className="text-sm font-semibold text-zinc-950 dark:text-white">
-                      {contact.location}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="theme-surface flex items-center justify-between gap-3 rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/70">
-                  <div className="flex min-w-0 items-center gap-3.5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-blue-600 ring-1 ring-zinc-200/80 dark:bg-zinc-950 dark:text-blue-400 dark:ring-zinc-800">
-                      <Mail className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                        {contact.emailLabel}
-                      </p>
-                      <a
-                        href={`mailto:${contact.email}`}
-                        className="block truncate text-sm font-semibold text-zinc-950 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
-                      >
-                        {contact.email}
-                      </a>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label={contact.copyAria}
-                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 hover:border-blue-600 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-blue-400 dark:hover:text-blue-400"
-                  >
-                    {copiedEmail ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                        <span>{contact.copiedButton}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{contact.copyButton}</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <a
-                  href={contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="interactive-card group flex items-center justify-between gap-3 rounded-2xl border border-zinc-900 bg-zinc-950 p-4 text-white hover:border-blue-500 hover:shadow-lg hover:shadow-blue-600/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:border-blue-500"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">
-                      <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                <div className="mt-8 space-y-3.5">
+                  <div className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.06] p-4">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#7C8BFF]">
+                      <MapPin className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-xs font-medium text-zinc-400">
-                        {contact.whatsappLabel}
+                      <p className="text-xs font-medium text-[#B9B4C4]">
+                        {contact.locationLabel}
                       </p>
-                      <p className="font-mono text-sm font-semibold tabular-nums text-white">
-                        {contact.whatsappDisplay}
+                      <p className="font-display text-sm font-bold text-white">
+                        {contact.location}
                       </p>
                     </div>
                   </div>
-                  <ArrowUpRight
-                    className="h-5 w-5 shrink-0 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-400"
-                    aria-hidden="true"
-                  />
-                </a>
+
+                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-4">
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#7C8BFF]">
+                        <Mail className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-[#B9B4C4]">
+                          {contact.emailLabel}
+                        </p>
+                        <a
+                          href={`mailto:${contact.email}`}
+                          className="font-display block truncate text-sm font-bold text-white hover:text-[#4F6BFF]"
+                        >
+                          {contact.email}
+                        </a>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      aria-label={contact.copyAria}
+                      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 text-xs font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B52E6]"
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-[#7C8BFF]" aria-hidden="true" />
+                          <span>{contact.copiedButton}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{contact.copyButton}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <a
+                    href={contact.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="arrea-btn group flex items-center justify-between gap-3 rounded-2xl bg-[#1D18A8] p-4 text-white hover:bg-[#16128A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B52E6]"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
+                        <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-medium text-white/80">
+                          {contact.whatsappLabel}
+                        </p>
+                        <p className="font-display text-sm font-bold tabular-nums text-white">
+                          {contact.whatsappDisplay}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      className="h-5 w-5 shrink-0 text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="lg:col-span-7">
+            {/* Panneau droit formulaire */}
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="theme-surface rounded-2xl border border-zinc-200/90 bg-zinc-50/50 p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/60"
+              className="p-7 sm:p-11 lg:col-span-7"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-display text-lg font-semibold text-zinc-950 dark:text-white">
+                <h3 className="font-display text-xl font-extrabold text-[#050409] dark:text-[#FBF6F1]">
                   {contact.formTitle}
                 </h3>
-                <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                <span className="text-xs text-[#5C5866] dark:text-[#A9A3B5]">
                   {contact.requiredNote}
                 </span>
               </div>
 
+              {/* Puces de sujet rapide style Arréa .chips */}
               <div className="mt-5">
-                <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                <p className="text-xs font-semibold text-[#5C5866] dark:text-[#A9A3B5]">
                   {contact.quickSubjectLabel}
                 </p>
-                <div className="mt-2 flex flex-wrap gap-2">
+                <div className="mt-2.5 flex flex-wrap gap-2">
                   {contact.quickSubjects.map((preset) => {
                     const isSelected = subject === preset;
                     return (
@@ -258,10 +262,11 @@ export function ContactSection({ contact }: ContactSectionProps) {
                         key={preset}
                         type="button"
                         onClick={() => setSubject(preset)}
-                        className={`min-h-[36px] shrink-0 whitespace-nowrap rounded-lg border px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                        aria-pressed={isSelected}
+                        className={`font-display min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-bold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B52E6] ${
                           isSelected
-                            ? 'border-blue-600 bg-blue-600 text-white dark:border-blue-500 dark:bg-blue-600'
-                            : 'border-zinc-200 bg-white text-zinc-700 hover:border-blue-600/50 hover:text-zinc-950 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-blue-500/50 dark:hover:text-white'
+                            ? 'border-[#050409] bg-[#050409] text-white dark:border-[#3B52E6] dark:bg-[#3B52E6] dark:text-white'
+                            : 'border-[#D9D1C7] bg-white text-[#3A3644] hover:border-[#050409] dark:border-[#2E2840] dark:bg-[#191624] dark:text-[#D5D0DE] dark:hover:border-[#4F6BFF]'
                         }`}
                       >
                         {preset}
@@ -271,11 +276,11 @@ export function ContactSection({ contact }: ContactSectionProps) {
                 </div>
               </div>
 
-              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
+                    className="font-display block text-xs font-bold text-[#16141C] dark:text-[#ECE8F4]"
                   >
                     {contact.nameLabel}
                   </label>
@@ -287,14 +292,14 @@ export function ContactSection({ contact }: ContactSectionProps) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={contact.namePlaceholder}
-                    className="theme-surface mt-2 block min-h-[44px] w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-blue-500"
+                    className="theme-surface mt-2 block min-h-[48px] w-full rounded-2xl border border-[#D9D1C7] bg-[#FBF6F1]/60 px-4 py-2.5 text-base text-[#16141C] placeholder:text-[#8A8396] focus:border-[#3B52E6] focus:bg-white focus:ring-2 focus:ring-[#3B52E6]/20 focus:outline-none sm:text-sm dark:border-[#2E2840] dark:bg-[#191624] dark:text-[#FBF6F1] dark:placeholder:text-[#7D768B] dark:focus:border-[#4F6BFF]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
+                    className="font-display block text-xs font-bold text-[#16141C] dark:text-[#ECE8F4]"
                   >
                     {contact.emailFieldLabel}
                   </label>
@@ -306,7 +311,7 @@ export function ContactSection({ contact }: ContactSectionProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={contact.emailPlaceholder}
-                    className="theme-surface mt-2 block min-h-[44px] w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-blue-500"
+                    className="theme-surface mt-2 block min-h-[48px] w-full rounded-2xl border border-[#D9D1C7] bg-[#FBF6F1]/60 px-4 py-2.5 text-base text-[#16141C] placeholder:text-[#8A8396] focus:border-[#3B52E6] focus:bg-white focus:ring-2 focus:ring-[#3B52E6]/20 focus:outline-none sm:text-sm dark:border-[#2E2840] dark:bg-[#191624] dark:text-[#FBF6F1] dark:placeholder:text-[#7D768B] dark:focus:border-[#4F6BFF]"
                   />
                 </div>
               </div>
@@ -314,7 +319,7 @@ export function ContactSection({ contact }: ContactSectionProps) {
               <div className="mt-5">
                 <label
                   htmlFor="contact-subject"
-                  className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
+                  className="font-display block text-xs font-bold text-[#16141C] dark:text-[#ECE8F4]"
                 >
                   {contact.subjectLabel}
                 </label>
@@ -325,14 +330,14 @@ export function ContactSection({ contact }: ContactSectionProps) {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder={contact.subjectPlaceholder}
-                  className="theme-surface mt-2 block min-h-[44px] w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-blue-500"
+                  className="theme-surface mt-2 block min-h-[48px] w-full rounded-2xl border border-[#D9D1C7] bg-[#FBF6F1]/60 px-4 py-2.5 text-base text-[#16141C] placeholder:text-[#8A8396] focus:border-[#3B52E6] focus:bg-white focus:ring-2 focus:ring-[#3B52E6]/20 focus:outline-none sm:text-sm dark:border-[#2E2840] dark:bg-[#191624] dark:text-[#FBF6F1] dark:placeholder:text-[#7D768B] dark:focus:border-[#4F6BFF]"
                 />
               </div>
 
               <div className="mt-5">
                 <label
                   htmlFor="contact-message"
-                  className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
+                  className="font-display block text-xs font-bold text-[#16141C] dark:text-[#ECE8F4]"
                 >
                   {contact.messageLabel}
                 </label>
@@ -344,35 +349,35 @@ export function ContactSection({ contact }: ContactSectionProps) {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={contact.messagePlaceholder}
-                  className="theme-surface mt-2 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-blue-500"
+                  className="theme-surface mt-2 block w-full rounded-2xl border border-[#D9D1C7] bg-[#FBF6F1]/60 px-4 py-3 text-base text-[#16141C] placeholder:text-[#8A8396] focus:border-[#3B52E6] focus:bg-white focus:ring-2 focus:ring-[#3B52E6]/20 focus:outline-none sm:text-sm dark:border-[#2E2840] dark:bg-[#191624] dark:text-[#FBF6F1] dark:placeholder:text-[#7D768B] dark:focus:border-[#4F6BFF]"
                 />
               </div>
 
               {feedback && (
                 <div
                   role="status"
-                  className={`mt-5 flex items-start gap-2.5 rounded-lg border px-4 py-3 text-sm ${
+                  className={`mt-5 flex items-start gap-2.5 rounded-2xl border px-4 py-3.5 text-sm ${
                     status === 'error'
                       ? 'border-red-200 bg-red-50 text-red-900 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-200'
-                      : 'border-blue-200 bg-blue-50 text-zinc-900 dark:border-blue-900/60 dark:bg-blue-950/30 dark:text-zinc-100'
+                      : 'border-[#3B52E6]/30 bg-[#ECEEFF] text-[#16141C] dark:border-[#3B52E6]/40 dark:bg-[#1D18A8]/20 dark:text-[#FBF6F1]'
                   }`}
                 >
                   {status === 'error' ? (
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
                   ) : (
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1D18A8] dark:text-[#7C8BFF]" aria-hidden="true" />
                   )}
                   <span>{feedback}</span>
                 </div>
               )}
 
-              <div className="mt-6">
+              <div className="mt-7">
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:bg-blue-700 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-60 sm:w-auto dark:bg-blue-600 dark:hover:bg-blue-500"
+                  className="arrea-btn group inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[#1D18A8] px-8 text-sm font-bold text-white hover:bg-[#16128A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B52E6] disabled:opacity-60 sm:w-auto"
                 >
-                  <Send className="h-4 w-4" aria-hidden="true" />
+                  <Send className="arrea-send-icon h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
                   <span>
                     {status === 'submitting' ? contact.submittingButton : contact.submitButton}
                   </span>

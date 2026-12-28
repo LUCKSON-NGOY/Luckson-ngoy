@@ -3,14 +3,29 @@
 
 @layer base {
   :root {
-    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --arrea-orange: #3B52E6;
+    --arrea-braise: #0284C7;
+    --arrea-terre: #1D18A8;
+    --arrea-bleu: #251FC2;
+    --arrea-nuit: #050409;
+    --arrea-nuit-2: #12101A;
+    --arrea-creme: #FBF6F1;
+    --arrea-sable: #ECE6DF;
+    --arrea-sable-2: #D9D1C7;
+    --arrea-ardoise: #5C5866;
+    --arrea-texte: #16141C;
+    --arrea-texte-2: #3A3644;
+    --arrea-peche: #ECEEFF;
+    --arrea-lilas: #ECEBFB;
+    --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 
   html {
     font-family: var(--font-body);
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -18,72 +33,369 @@
   }
 
   body {
-    transition: background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
-                color 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-x: hidden;
+    transition: background-color 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
+                color 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 }
 
+/* Surfaces et transitions douces de thème */
 .theme-surface {
-  transition: background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
-              color 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              border-color 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              color 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* Fond signature Arréa : crème + halo pêche/lilas (et version nuit profonde) */
+.arrea-hero-bg {
+  background:
+    radial-gradient(880px 520px at 86% 8%, #DDE5FF 0%, rgba(221, 229, 255, 0) 70%),
+    radial-gradient(720px 480px at 0% 100%, #EEEDFB 0%, rgba(238, 237, 251, 0) 70%),
+    #FBF6F1;
+}
+
+.dark .arrea-hero-bg {
+  background:
+    radial-gradient(860px 520px at 86% 8%, rgba(59, 82, 230, 0.22) 0%, rgba(59, 82, 230, 0) 70%),
+    radial-gradient(700px 480px at 0% 100%, rgba(37, 31, 194, 0.24) 0%, rgba(37, 31, 194, 0) 70%),
+    #050409;
+}
+
+/* Texte en dégradé signature Arréa */
+.grad-text {
+  background: linear-gradient(135deg, #251FC2 0%, #0EA5E9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Effet lift signature Arréa sur cartes & boutons */
 .interactive-card {
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              box-shadow 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              border-color 280ms ease,
+              background-color 300ms ease;
 }
 
-.interactive-card:hover,
+.interactive-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -28px rgba(5, 4, 9, 0.22);
+}
+
+.dark .interactive-card:hover {
+  box-shadow: 0 30px 60px -26px rgba(0, 0, 0, 0.65);
+}
+
 .interactive-card:active {
-  transform: translateY(-4px);
+  transform: scale(0.985);
+  transition-duration: 150ms;
 }
 
+/* Bouton pillule Arréa */
+.arrea-btn {
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              box-shadow 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              background-color 220ms ease,
+              border-color 220ms ease,
+              color 220ms ease;
+}
+
+.arrea-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 48px -22px rgba(5, 4, 9, 0.3);
+}
+
+.dark .arrea-btn:hover {
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.65);
+}
+
+.arrea-btn:active {
+  transform: scale(0.97);
+}
+
+/* Apparitions au défilement (reveal + cascades échelonnées) */
 .reveal-section {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
-              transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(28px);
+  transition: opacity 760ms ease,
+              transform 760ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .reveal-section.is-visible {
   opacity: 1;
+  transform: none;
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 680ms ease,
+              transform 680ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              box-shadow 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              border-color 280ms ease,
+              background-color 300ms ease;
+}
+
+.reveal-section.is-visible .reveal-item {
+  opacity: 1;
   transform: translateY(0);
 }
 
+.reveal-section.is-visible .reveal-item:nth-child(1) { transition-delay: 40ms; }
+.reveal-section.is-visible .reveal-item:nth-child(2) { transition-delay: 110ms; }
+.reveal-section.is-visible .reveal-item:nth-child(3) { transition-delay: 180ms; }
+.reveal-section.is-visible .reveal-item:nth-child(4) { transition-delay: 250ms; }
+.reveal-section.is-visible .reveal-item:nth-child(5) { transition-delay: 320ms; }
+.reveal-section.is-visible .reveal-item:nth-child(6) { transition-delay: 390ms; }
+
+.reveal-section.is-visible .reveal-item:hover {
+  transition-delay: 0ms;
+  transform: translateY(-6px);
+}
+
+/* Barre de compétence animée (langues) */
+.lang-bar-fill {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1050ms cubic-bezier(0.2, 0.7, 0.2, 1) 220ms;
+}
+
+.reveal-section.is-visible .lang-bar-fill {
+  transform: scaleX(1);
+}
+
+.fade-up {
+  animation: fadeUp 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.fade-up-d1 {
+  animation: fadeUp 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
+}
+
+.fade-up-d2 {
+  animation: fadeUp 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 240ms both;
+}
+
+.fade-up-d3 {
+  animation: fadeUp 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 340ms both;
+}
+
+/* Rotateur vertical de mots signature Arréa (.rotator) */
+.arrea-rotator {
+  display: inline-block;
+  vertical-align: bottom;
+  overflow: hidden;
+  height: 1.15em;
+  line-height: 1.15em;
+}
+
+.arrea-rotator-inner {
+  display: flex;
+  flex-direction: column;
+  animation: arreaWords 10s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.arrea-rotator-inner > span {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15em;
+  white-space: nowrap;
+}
+
+/* Ruban SVG tracé en direct (draw + flux lumineux) */
+.arrea-draw-stroke {
+  stroke-dasharray: 1000;
+  animation: arreaDraw 2.5s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+.arrea-draw-glow {
+  stroke-dasharray: 65 935;
+  animation: arreaDraw 4.5s 2.5s linear infinite;
+}
+
+/* Orbite géométrique lente & roue Arréa */
+.orbit-ring {
+  animation: spinSlow 42s linear infinite;
+}
+
+.spin-fast {
+  animation: spinSlow 14s linear infinite;
+}
+
+.float-slow {
+  animation: floaty 5.8s ease-in-out infinite;
+}
+
+.float-slow-alt {
+  animation: floaty 6.8s ease-in-out -1.8s infinite;
+}
+
+.float-slow-mid {
+  animation: floaty 7.2s ease-in-out -0.6s infinite;
+}
+
+/* Animations des mini-maquettes Hero (fidèles à Arréa) */
+.arrea-mock-bar {
+  transform-origin: left center;
+  animation: arreaGrow 7s ease infinite;
+}
+
+.arrea-chat-1 {
+  animation: arreaChat1 9s ease infinite;
+}
+
+.arrea-chat-typing {
+  animation: arreaChatT 9s ease infinite;
+}
+
+.arrea-chat-2 {
+  animation: arreaChat2 9s ease infinite;
+}
+
+.arrea-typing-dot {
+  animation: arreaBlink 1s infinite;
+}
+
+.arrea-notif-card {
+  animation: arreaNotif 9s ease infinite;
+}
+
+.arrea-send-icon {
+  animation: arreaSendFly 4.2s ease-in-out infinite;
+}
+
+/* Bande défilante continue signature Arréa + variante masquée aux bords */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: arreaMarquee 36s linear infinite;
+}
+
+.marquee-track-slow {
+  display: flex;
+  width: max-content;
+  animation: arreaMarquee 44s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:hover .marquee-track-slow {
+  animation-play-state: paused;
+}
+
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Barre de progression fine sous la barre de navigation */
 .scroll-progress-bar {
   transform-origin: left center;
   will-change: transform;
 }
 
-.editorial-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(24, 24, 27, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 24, 27, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-.dark .editorial-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
+/* Curseur dactylographique */
 .typewriter-caret {
   display: inline-block;
-  width: 2px;
-  height: 1.05em;
-  vertical-align: -0.14em;
-  margin-left: 3px;
-  background-color: #2563eb;
+  width: 3px;
+  height: 0.95em;
+  vertical-align: -0.1em;
+  margin-left: 4px;
+  border-radius: 2px;
+  background-color: #3B52E6;
   animation: caret-blink 0.9s steps(1) infinite;
 }
 
-.dark .typewriter-caret {
-  background-color: #3b82f6;
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floaty {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-11px);
+  }
+}
+
+@keyframes arreaDraw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes arreaWords {
+  0%, 18% { transform: translateY(0); }
+  25%, 43% { transform: translateY(-1.15em); }
+  50%, 68% { transform: translateY(-2.3em); }
+  75%, 93% { transform: translateY(-3.45em); }
+  100% { transform: translateY(-4.6em); }
+}
+
+@keyframes arreaGrow {
+  0%, 6% { transform: scaleX(0); }
+  22%, 88% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+@keyframes arreaChat1 {
+  0%, 4% { opacity: 0; transform: translateY(10px); }
+  10%, 90% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+@keyframes arreaChatT {
+  0%, 14% { opacity: 0; }
+  18%, 36% { opacity: 1; }
+  40%, 100% { opacity: 0; }
+}
+
+@keyframes arreaChat2 {
+  0%, 38% { opacity: 0; transform: translateY(10px); }
+  44%, 90% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+@keyframes arreaBlink {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+
+@keyframes arreaNotif {
+  0%, 20% { opacity: 0; transform: translateX(20px); }
+  28%, 85% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: translateX(20px); }
+}
+
+@keyframes arreaSendFly {
+  0%, 65%, 100% { transform: translate(0, 0); }
+  74% { transform: translate(3px, -3px); }
+  84% { transform: translate(0, 0); }
+}
+
+@keyframes arreaMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes caret-blink {
@@ -95,6 +407,7 @@
   }
 }
 
+/* Respect total des appareils demandant moins de mouvement */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -103,22 +416,44 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
 
-  .reveal-section {
-    opacity: 1;
-    transform: none;
+  .reveal-section,
+  .reveal-item,
+  .fade-up,
+  .fade-up-d1,
+  .fade-up-d2,
+  .fade-up-d3,
+  .arrea-chat-1,
+  .arrea-chat-2,
+  .arrea-notif-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .arrea-chat-typing {
+    display: none !important;
+  }
+
+  .arrea-rotator-inner {
+    transform: none !important;
+  }
+
+  .lang-bar-fill,
+  .arrea-mock-bar {
+    transform: scaleX(1) !important;
   }
 
   .interactive-card:hover,
-  .interactive-card:active {
-    transform: none;
+  .interactive-card:active,
+  .arrea-btn:hover,
+  .arrea-btn:active {
+    transform: none !important;
   }
 
   .typewriter-caret {
-    display: none;
+    display: none !important;
   }
 }

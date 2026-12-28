@@ -8,6 +8,7 @@ interface SkillsSectionProps {
 
 export function SkillsSection({ skills }: SkillsSectionProps) {
   const [lightboxProof, setLightboxProof] = useState<SkillProof | null>(null);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (!lightboxProof) return;
@@ -40,7 +41,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
     switch (id) {
       case 'rh':
       case 'youtube':
-        return 'grid grid-cols-1 gap-x-7 gap-y-5 sm:grid-cols-2 lg:grid-cols-3';
+        return 'grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3';
       case 'digital':
         return 'grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2';
       case 'outils':
@@ -52,98 +53,144 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
     }
   };
 
+  const getCheckTone = (id: string) => {
+    if (id === 'digital' || id === 'ia') {
+      return 'bg-[#BAE6FD]/75 text-[#0369A1] dark:bg-[#0284C7]/30 dark:text-[#7DD3FC]';
+    }
+    return 'bg-[#E0F2FE] text-[#0284C7] dark:bg-[#0EA5E9]/20 dark:text-[#38BDF8]';
+  };
+
+  const getBannerHeightClass = (id: string) => {
+    if (id === 'rh' || id === 'youtube') {
+      return 'aspect-[16/9] max-h-[260px] sm:max-h-[300px]';
+    }
+    return 'aspect-[16/9] max-h-[220px]';
+  };
+
   return (
     <section
       id="competences"
-      className="reveal-section theme-surface border-t border-zinc-200/80 py-16 sm:py-24 dark:border-zinc-800/80"
+      className="reveal-section theme-surface bg-[#E0F2FE] py-20 sm:py-28 dark:bg-[#061826]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-medium tabular-nums text-blue-600 dark:text-blue-400">
+          <p className="font-display text-xs font-bold tracking-[0.2em] text-black uppercase dark:text-[#38BDF8]">
             03
           </p>
-          <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-balance text-zinc-950 sm:text-3xl dark:text-white">
+          <h2 className="font-display mt-3 text-3xl font-extrabold tracking-[-0.025em] text-balance text-black sm:text-5xl dark:text-[#F0F9FF]">
             {skills.title}
           </h2>
-          <p className="mt-2 text-base text-zinc-600 dark:text-zinc-400">
+          <p className="mt-3 text-base text-black sm:text-lg dark:text-[#BAE6FD]/85">
             {skills.subtitle}
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
-          {skills.groups.map((group) => (
-            <article
-              key={group.id}
-              tabIndex={0}
-              className={`interactive-card rounded-2xl border border-zinc-200/90 bg-white p-6 hover:border-blue-600/45 hover:shadow-lg hover:shadow-zinc-950/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:p-7 dark:border-zinc-800 dark:bg-zinc-900/90 dark:hover:border-blue-500/45 dark:hover:shadow-black/40 ${getSpanClass(
-                group.id
-              )}`}
-            >
-              <div className="border-b border-zinc-100 pb-4 dark:border-zinc-800">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-display text-lg font-semibold text-zinc-950 dark:text-white">
-                    {group.category}
-                  </h3>
-                  <span className="font-mono text-xs font-medium tabular-nums text-blue-600 dark:text-blue-400">
-                    {String(group.items.length).padStart(2, '0')}
-                  </span>
-                </div>
-                <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {group.description}
-                </p>
-              </div>
-
-              <ul className={`mt-5 ${getListClass(group.id)}`}>
-                {group.items.map((item) => (
-                  <li key={item.name} className="flex items-start gap-2.5">
-                    <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400"
-                      aria-hidden="true"
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
+          {skills.groups.map((group) => {
+            const hasFailed = Boolean(failedImages[group.id]);
+            return (
+              <article
+                key={group.id}
+                tabIndex={0}
+                className={`reveal-item interactive-card group overflow-hidden rounded-[28px] border border-[#BAE6FD] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:border-[#16405C] dark:bg-[#0B2336] ${getSpanClass(
+                  group.id
+                )}`}
+              >
+                {/* Photo éditoriale dédiée à chaque pôle */}
+                <div
+                  className={`relative w-full overflow-hidden border-b border-[#BAE6FD] bg-[#BAE6FD]/40 dark:border-[#16405C] dark:bg-[#0F2F47] ${getBannerHeightClass(
+                    group.id
+                  )}`}
+                >
+                  {!hasFailed ? (
+                    <img
+                      src={group.image}
+                      alt={group.imageAlt}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      onError={() =>
+                        setFailedImages((prev) => ({ ...prev, [group.id]: true }))
+                      }
+                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold leading-snug text-zinc-950 dark:text-white">
-                        {item.name}
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                        {item.description}
-                      </p>
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#082F49] via-[#0369A1] to-[#38BDF8] p-6 text-center text-white">
+                      <p className="font-display text-lg font-extrabold">{group.category}</p>
                     </div>
-                  </li>
-                ))}
-              </ul>
+                  )}
+                </div>
 
-              {group.proof && (
-                <div className="mt-7 border-t border-zinc-100 pt-6 dark:border-zinc-800">
-                  <div className="flex items-center justify-between gap-4">
-                    <p className="font-display text-base font-bold text-zinc-950 dark:text-white">
-                      {group.proof.label}
+                <div className="p-6 sm:p-8">
+                  <div className="border-b border-[#E0F2FE] pb-5 dark:border-[#16405C]">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="font-display text-xl font-extrabold tracking-[-0.015em] text-black dark:text-[#F0F9FF]">
+                        {group.category}
+                      </h3>
+                      <span className="font-display text-xs font-bold tabular-nums text-black dark:text-[#38BDF8]">
+                        {String(group.items.length).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <p className="mt-2 max-w-3xl text-sm leading-relaxed text-black dark:text-[#BAE6FD]/80">
+                      {group.description}
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => setLightboxProof(group.proof ?? null)}
-                      className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-200 bg-zinc-50 px-3 text-xs font-medium text-zinc-700 transition-colors hover:border-blue-600 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-blue-400 dark:hover:text-blue-400"
-                    >
-                      <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{skills.expandButton}</span>
-                    </button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setLightboxProof(group.proof ?? null)}
-                    aria-label={`${skills.expandAriaPrefix}: ${group.proof.label}`}
-                    className="mt-3 block w-full max-w-2xl overflow-hidden rounded-xl border border-zinc-200 bg-white p-3 text-left transition-all hover:border-blue-600/50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:p-4 dark:border-zinc-700"
-                  >
-                    <img
-                      src={group.proof.imageUrl}
-                      alt={group.proof.imageAlt}
-                      className="h-auto w-full rounded-md object-contain"
-                    />
-                  </button>
+                  <ul className={`mt-6 ${getListClass(group.id)}`}>
+                    {group.items.map((item) => (
+                      <li key={item.name} className="flex items-start gap-3">
+                        <span
+                          className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${getCheckTone(
+                            group.id
+                          )}`}
+                        >
+                          <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-display text-sm font-bold leading-snug text-black dark:text-[#F0F9FF]">
+                            {item.name}
+                          </p>
+                          <p className="mt-1 text-xs leading-relaxed text-black dark:text-[#BAE6FD]/75">
+                            {item.description}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {group.proof && (
+                    <div className="mt-8 border-t border-[#E0F2FE] pt-7 dark:border-[#16405C]">
+                      <div className="flex items-center justify-between gap-4">
+                        <p className="font-display text-base font-extrabold text-black dark:text-[#F0F9FF]">
+                          {group.proof.label}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => setLightboxProof(group.proof ?? null)}
+                          className="arrea-btn inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#7DD3FC] bg-[#F0F9FF] px-4 text-xs font-bold text-black hover:border-[#0284C7] hover:bg-[#E0F2FE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:border-[#1E5375] dark:bg-[#0F2F47] dark:text-[#7DD3FC] dark:hover:border-[#38BDF8]"
+                        >
+                          <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{skills.expandButton}</span>
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setLightboxProof(group.proof ?? null)}
+                        aria-label={`${skills.expandAriaPrefix}: ${group.proof.label}`}
+                        className="mt-4 block w-full max-w-2xl overflow-hidden rounded-[22px] border border-[#BAE6FD] bg-white p-3 text-left transition-all duration-300 hover:border-[#0284C7] hover:shadow-[0_24px_48px_-24px_rgba(2,132,199,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] sm:p-4 dark:border-[#16405C]"
+                      >
+                        <img
+                          src={group.proof.imageUrl}
+                          alt={group.proof.imageAlt}
+                          className="h-auto w-full rounded-xl object-contain"
+                        />
+                      </button>
+                    </div>
+                  )}
                 </div>
-              )}
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
 
@@ -153,21 +200,21 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
           aria-modal="true"
           aria-label={lightboxProof.label}
           onClick={() => setLightboxProof(null)}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#061826]/85 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="relative w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-4 shadow-2xl sm:p-6 dark:border-zinc-700"
+            className="fade-up relative w-full max-w-3xl rounded-[28px] border border-[#BAE6FD] bg-white p-5 shadow-2xl sm:p-7"
           >
-            <div className="mb-3 flex items-center justify-between gap-4">
-              <p className="font-display text-base font-bold text-zinc-950">
+            <div className="mb-4 flex items-center justify-between gap-4">
+              <p className="font-display text-lg font-extrabold text-black">
                 {lightboxProof.label}
               </p>
               <button
                 type="button"
                 onClick={() => setLightboxProof(null)}
                 aria-label={skills.closeLightboxAria}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#BAE6FD] bg-[#F0F9FF] text-black hover:bg-[#E0F2FE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -175,7 +222,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
             <img
               src={lightboxProof.imageUrl}
               alt={lightboxProof.imageAlt}
-              className="max-h-[75vh] w-full rounded-lg object-contain"
+              className="max-h-[75vh] w-full rounded-xl object-contain"
             />
           </div>
         </div>

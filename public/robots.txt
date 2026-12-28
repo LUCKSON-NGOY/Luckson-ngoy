@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Remplacez l'URL ci-dessous par votre nom de domaine définitif lors de la mise en ligne.
+Sitemap: https://ais-pre-fc3n5oyimniyr6hudbecmv-516543465928.europe-west1.run.app/sitemap.xml
